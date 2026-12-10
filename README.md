@@ -82,6 +82,8 @@ python pipeline.py --local
    - em **Variables**, crie `GCP_PROJECT`, `GCS_BUCKET` e `BQ_DATASET`.
 4. Na aba *Actions*, rode o workflow "Pipeline diário" manualmente para testar. Depois ele roda sozinho todo dia às 7h.
 
+Enquanto a variável `GCP_PROJECT` não existir, o workflow roda em modo local: testa as APIs e a validação todo dia, sem tentar acessar o Google Cloud.
+
 A chave JSON nunca vai para o repositório: o `.gitignore` bloqueia arquivos `.json`.
 
 ## Tecnologias
