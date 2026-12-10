@@ -1,0 +1,16 @@
+# Dados gerados pelo pipeline (ficam no Cloud Storage e no BigQuery)
+dados/*.csv
+
+# Credenciais: NUNCA versionar a chave do Google Cloud
+*.json
+.env
+
+# Python
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+
+# Jupyter e Power BI temporários
+.ipynb_checkpoints/
+~$*.pbix

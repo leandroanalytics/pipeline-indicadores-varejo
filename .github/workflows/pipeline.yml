@@ -1,0 +1,37 @@
+name: Pipeline diário
+
+on:
+  schedule:
+    - cron: "0 10 * * *"   # todo dia às 10h UTC (7h em Brasília)
+  workflow_dispatch:        # permite rodar na mão pela aba Actions
+
+jobs:
+  rodar-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar as bibliotecas
+        run: pip install -r requirements.txt
+
+      - name: Rodar os testes
+        run: python -m pytest -q
+
+      - name: Autenticar no Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Rodar o pipeline
+        env:
+          GCP_PROJECT: ${{ vars.GCP_PROJECT }}
+          GCS_BUCKET: ${{ vars.GCS_BUCKET }}
+          BQ_DATASET: ${{ vars.BQ_DATASET }}
+        run: python pipeline.py
