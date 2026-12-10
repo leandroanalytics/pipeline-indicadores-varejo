@@ -24,12 +24,19 @@ jobs:
       - name: Rodar os testes
         run: python -m pytest -q
 
+      # Enquanto o Google Cloud não estiver configurado, roda só em modo local
+      - name: Rodar o pipeline em modo local (sem Google Cloud)
+        if: ${{ vars.GCP_PROJECT == '' }}
+        run: python pipeline.py --local
+
       - name: Autenticar no Google Cloud
+        if: ${{ vars.GCP_PROJECT != '' }}
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
       - name: Rodar o pipeline
+        if: ${{ vars.GCP_PROJECT != '' }}
         env:
           GCP_PROJECT: ${{ vars.GCP_PROJECT }}
           GCS_BUCKET: ${{ vars.GCS_BUCKET }}
